@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puyuh Smart - Kontrol &amp; Monitoring Air</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>PUYUH SMART</h1>
+        <p class="subtitle">Monitoring Tandon Air, Jadwal Otomatis &amp; Kontrol Pompa</p>
+      </div>
+      <div id="connBadge" class="badge badge-idle">Menghubungkan...</div>
+    </header>
+
+    <!-- Ringkasan Sensor & Status -->
+    <section class="grid-3">
+      <div class="card">
+        <span class="label">Level Air</span>
+        <div class="value" id="waterLevelVal">--%</div>
+        <div class="subvalue" id="capacityVal">Kapasitas: -- L</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Jarak Sensor</span>
+        <div class="value" id="distanceVal">-- cm</div>
+        <div class="subvalue" id="lastUpdateVal">Update: --</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Status Pompa</span>
+        <div class="value" id="pumpStatusVal">--</div>
+        <div class="subvalue" id="deviceStatusVal">ESP32: -- | RTC: --</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <!-- Kontrol Mode & Pompa -->
+      <div class="card">
+        <h2>Kontrol Mode &amp; Pompa</h2>
+
+        <div class="row-group">
+          <button type="button" id="btnModeAuto" class="btn btn-outline">Mode AUTO</button>
+          <button type="button" id="btnModeManual" class="btn btn-outline">Mode MANUAL</button>
+        </div>
+
+        <div class="manual-box">
+          <div class="label">Kontrol Manual Pompa (Aktif saat Mode MANUAL)</div>
+          <div class="row-group">
+            <button type="button" id="btnPumpOn" class="btn btn-success">Pompa ON</button>
+            <button type="button" id="btnPumpOff" class="btn btn-danger">Pompa OFF</button>
+          </div>
+        </div>
+
+        <form id="thresholdForm" class="subform">
+          <h3>Batas Level Air Otomatis (%)</h3>
+          <div class="row-2">
+            <div>
+              <label for="minLevelInput">Nyala Jika &le; (%)</label>
+              <input type="number" id="minLevelInput" min="0" max="100" value="25" required />
+            </div>
+            <div>
+              <label for="maxLevelInput">Mati Jika &ge; (%)</label>
+              <input type="number" id="maxLevelInput" min="0" max="100" value="90" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Batas Level</button>
+        </form>
+
+        <p id="controlMsg" class="status-msg"></p>
+      </div>
+
+      <!-- Jadwal Pengisian Otomatis Sederhana -->
+      <div class="card">
+        <h2>Jadwal Pengisian Otomatis</h2>
+        <p class="hint">Atur rentang waktu aktif pengisian otomatis saat Mode AUTO.</p>
+
+        <form id="scheduleForm">
+          <label class="checkbox-row">
+            <input type="checkbox" id="schedEnabled" checked />
+            <span>Aktifkan Jadwal Pengisian Otomatis</span>
+          </label>
+
+          <div class="field">
+            <label for="startTime">Jam Mulai Pengisian</label>
+            <input type="time" id="startTime" value="06:00" required />
+          </div>
+
+          <div class="field">
+            <label for="endTime">Jam Selesai Pengisian</label>
+            <input type="time" id="endTime" value="18:00" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
+          <p id="schedMsg" class="status-msg"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
